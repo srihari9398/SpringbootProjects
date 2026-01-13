@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout}">
+
+    <div th:fragment="content">
+
+        <!-- Post Section -->
+        <article class="card">
+            <h1 th:text="${post.title}"></h1>
+
+            <p class="muted"
+               th:text="${post.description}">
+            </p>
+
+            <div class="content"
+                 th:text="${post.content}">
+            </div>
+
+            <!-- Like Section -->
+            <div class="like-section">
+
+                <button
+                    class="btn like-btn"
+                    th:attr="data-post-id=${post.id}"
+                    onclick="toggleLike(this)">
+                    ❤️ Like
+                </button>
+
+                <span
+                    th:id="'like-count-' + ${post.id}">
+                    0
+                </span>
+
+            </div>
+        </article>
+        
+         <!-- Bookmark Section -->
+        <div class="bookmark-section">
+
+    			<button
+       			 class="btn bookmark-btn"
+        			 th:attr="data-post-id=${post.id}"
+        			 onclick="toggleBookmark(this)">
+        			🔖 Bookmark
+    			</button>
+
+		</div>
+        
+
+        <!-- Comments Section -->
+        <section class="card">
+            <h3>Comments</h3>
+
+            <div class="comment"
+                 th:each="c : ${comments}">
+                <b th:text="${c.name}"></b>
+                <p th:text="${c.content}"></p>
+            </div>
+
+            <!-- Add Comment Form -->
+            <form th:action="@{'/comment/' + ${post.id}}"
+                  method="post">
+
+                <input name="name"
+                       placeholder="Your name" />
+
+                <input name="email"
+                       placeholder="Your email" />
+
+                <textarea name="content"
+                          rows="3"
+                          placeholder="Add a comment">
+                </textarea>
+
+                <button class="btn">
+                    Comment
+                </button>
+
+            </form>
+        </section>
+
+    </div>
+
+</html>

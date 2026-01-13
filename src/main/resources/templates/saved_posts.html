@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout}">
+
+<div th:fragment="content">
+
+    <h2>Saved Posts</h2>
+
+    <div class="grid">
+
+        <article class="card"
+                 th:each="b : ${bookmarks}">
+
+            <h3 th:text="${b.post.title}"></h3>
+
+            <p class="muted"
+               th:text="${b.post.description}"></p>
+
+            <a class="link"
+               th:href="@{'/view/' + ${b.post.id}}">
+               Read →
+            </a>
+
+        </article>
+
+    </div>
+
+</div>
+</html>

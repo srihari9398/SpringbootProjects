@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout}">
+<div th:fragment="content">
+<div class="card">
+<h2>Edit Post</h2>
+<form th:action="@{'/edit/' + ${post.id}}" method="post" th:object="${post}">
+<input th:field="*{title}" />
+<input th:field="*{description}" />
+<textarea th:field="*{content}" rows="8"></textarea>
+<button class="btn primary">Update</button>
+</form>
+</div>
+</div>
+</html>

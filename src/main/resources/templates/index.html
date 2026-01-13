@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout}">
+
+<div th:fragment="content">
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Read. Write. Inspire.</h1>
+        <p>Modern blogging made simple.</p>
+
+        <form class="search"
+              th:action="@{/search}"
+              method="get">
+
+            <input
+                type="text"
+                name="query"
+                placeholder="Search posts…"
+            />
+
+            <button class="btn">
+                Search
+            </button>
+
+        </form>
+    </div>
+
+    <!-- Posts Grid -->
+    <div class="grid">
+
+        <article class="card" th:each="p : ${posts}">
+
+            <h3 th:text="${p.title}"></h3>
+
+            <p class="muted" th:text="${p.description}"></p>
+
+            <div class="meta">
+                By <b th:text="${p.user.fname}"></b>
+            </div>
+
+            <a class="link"
+               th:href="@{'/view/' + ${p.id}}">
+                Read more →
+            </a>
+
+        </article>
+
+    </div>
+
+</div>
+
+</html>

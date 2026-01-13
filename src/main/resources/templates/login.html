@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout}">
+
+<div th:fragment="content" class="auth">
+
+    <div class="card auth-card">
+
+        <h2>Welcome back</h2>
+        <p class="muted">Login to continue</p>
+
+        <form th:action="@{/login}" method="post">
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Email"
+                required
+            />
+
+            <input
+                type="password"
+                name="pwd"
+                placeholder="Password"
+                required
+            />
+
+            <button class="btn primary">
+                Login
+            </button>
+
+            <p class="error" th:text="${error}"></p>
+
+        </form>
+
+    </div>
+
+</div>
+
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:fragment="layout">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title th:text="${title} ?: 'BlogSphere'">
+        BlogSphere
+    </title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/app.css}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-row">
+
+            <!-- Brand with Logo -->
+            <a class="brand"
+               th:href="@{/}">
+
+                <img src="/images/logo.png"
+                     alt="BlogSphere Logo" />
+
+                <span>BlogSphere</span>
+
+            </a>
+
+            <!-- Navigation -->
+            <nav class="nav">
+                <a th:href="@{/}">Home</a>
+
+                <a th:href="@{/dashboard}"
+                   th:if="${session.user != null}">
+                    Dashboard
+                </a>
+
+                <a th:href="@{/create}"
+                   th:if="${session.user != null}">
+                    New Post
+                </a>
+                
+                <a th:href="@{/bookmarks}" 
+                	   th:if="${session.user != null}">
+    					Saved Posts
+				</a>
+                
+
+                <a th:href="@{/login}"
+                   th:if="${session.user == null}">
+                    Login
+                </a>
+
+                <a th:href="@{/register}"
+                   th:if="${session.user == null}">
+                    Register
+                </a>
+
+                <a th:href="@{/logout}"
+                   th:if="${session.user != null}">
+                    Logout
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="container page">
+        <div th:replace="~{::content}"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        @ ExcelrBlogSphere <br> <br>
+   		© 2026 Srihari Malle. All Rights Reserved.
+    </footer>
+
+    <!-- JavaScript -->
+    <script th:src="@{/js/app.js}"></script>
+
+</body>
+</html>

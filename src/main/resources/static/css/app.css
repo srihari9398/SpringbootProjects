@@ -1,0 +1,226 @@
+:root {
+  --bg: #0b1020;
+  --card: #121833;
+  --muted: #9aa4ff;
+  --text: #eef1ff;
+  --accent: #6cf2c2;
+  --danger: #ff6b6b;
+}
+
+/* Global reset */
+* {
+  box-sizing: border-box;
+}
+
+/* Body */
+body {
+  margin: 0;
+  font-family: Inter, system-ui;
+  background: linear-gradient(120deg, #0b1020, #0f1430);
+  color: var(--text);
+}
+
+/* Container */
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  background: rgba(10, 15, 40, 0.8);
+  backdrop-filter: blur(8px);
+  z-index: 10;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Brand */
+.brand {
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* Navigation */
+.nav a {
+  margin-left: 14px;
+  color: #cfd6ff;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.nav a:hover {
+  color: white;
+}
+
+/* Page animation */
+.page {
+  animation: fade 0.4s ease;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hero section */
+.hero {
+  text-align: center;
+  padding: 40px 10px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin: 0;
+}
+
+/* Search */
+.search {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* Grid layout */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+/* Card */
+.card {
+  background: linear-gradient(180deg, var(--card), #0e1433);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* Text helpers */
+.muted {
+  color: #b9c0ff;
+}
+
+.link {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* Buttons */
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: #1c2350;
+  color: white;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #6cf2c2, #6aa6ff);
+  color: #0b1020;
+  font-weight: 600;
+}
+
+.btn.danger {
+  background: var(--danger);
+}
+
+.btn.sm {
+  padding: 6px 10px;
+}
+
+/* Auth pages */
+.auth {
+  display: flex;
+  justify-content: center;
+}
+
+.auth-card {
+  max-width: 420px;
+  width: 100%;
+}
+
+/* Inputs */
+input,
+textarea {
+  width: 100%;
+  margin: 8px 0;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #2a3170;
+  background: #0f1540;
+  color: white;
+}
+
+/* Errors */
+.error {
+  color: #ff9b9b;
+}
+
+/* Footer */
+.footer {
+  opacity: 0.6;
+  text-align: center;
+  padding: 30px;
+}
+
+
+
+.brand img {
+	border-radius:15;
+    height: 32px;
+    width: auto;
+}
+
+/* Logo styling */
+.brand img {
+    width: 36px;             
+    height: 36px;
+    border-radius: 40%;       
+    object-fit: cover;
+    margin-right: 8px;
+    vertical-align: middle;
+    border: 1px solid #6cf2c2; 
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+
+.like-section {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.like-btn.liked {
+    background-color: #ff6b6b;
+    transform: scale(1.2);
+}
+
+

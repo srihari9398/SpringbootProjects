@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout}">
+<div th:fragment="content">
+<div class="card">
+<h2>Create Post</h2>
+<form th:action="@{/create}" method="post" th:object="${post}">
+<input th:field="*{title}" placeholder="Title" required />
+<input th:field="*{description}" placeholder="Short description" />
+<textarea th:field="*{content}" rows="8" placeholder="Write your story…"></textarea>
+<button class="btn primary">Publish</button>
+<p class="error" th:text="${errorMessage}"></p>
+</form>
+</div>
+</div>
+</html>

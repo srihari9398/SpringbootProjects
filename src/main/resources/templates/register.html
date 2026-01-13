@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout}">
+<div th:fragment="content" class="auth">
+<div class="card auth-card">
+<h2>Create account</h2>
+<form th:action="@{/register}" method="post" th:object="${user}">
+<input th:field="*{fname}" placeholder="First name" required />
+<input th:field="*{lname}" placeholder="Last name" required />
+<input th:field="*{email}" placeholder="Email" required />
+<input th:field="*{pwd}" type="password" placeholder="Password" required />
+<button class="btn primary">Register</button>
+<p class="error" th:text="${error}"></p>
+</form>
+</div>
+</div>
+</html>
